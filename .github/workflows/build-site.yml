@@ -72,6 +72,8 @@ concurrency:
 
 jobs:
   build:
+    # 冷缓存 push 会探测全部条目，可能很慢；给一个上限，避免卡满 6 小时
+    timeout-minutes: 90
     runs-on: ubuntu-latest
     environment:
       name: github-pages
